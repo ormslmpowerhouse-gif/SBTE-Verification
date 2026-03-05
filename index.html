@@ -8,7 +8,10 @@
     body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; }
     .top-header { background: #004a2d; height: 12px; border-bottom: 4px solid #d4af37; }
     .header-main { background: #fff; padding: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    .header-main img { width: 90px; margin-bottom: 10px; }
+    
+    /* Logo size updated here */
+    .header-main img { width: 150px; margin-bottom: 15px; } /* Width changed from 90px to 150px, margin adjusted */
+    
     .header-main h1 { color: #004a2d; font-size: 22px; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
     .header-main p { margin: 5px 0 0; color: #666; font-size: 14px; font-weight: 500; }
     .content-area { max-width: 850px; margin: 40px auto; padding: 0 20px; }
@@ -75,7 +78,6 @@
 </div>
 
 <script>
-// JSON DATABASE: Yahan aap apni marzi se har student ka data set kar sakte hain
 const studentDB = {
     "701298": {
         name: "Shafqat Ali",
@@ -120,13 +122,12 @@ function processVerification() {
         const statusElement = document.getElementById('status');
         statusElement.innerText = student.result;
         
-        // Dynamic Color Logic
         if(student.result === "PASS") {
             statusElement.className = "status-pass";
         } else if (student.result === "PROMOTED") {
-            statusElement.className = "status-pass"; // Green for promoted too
+            statusElement.className = "status-pass"; 
         } else {
-            statusElement.className = "status-fail"; // Red for failed/detained
+            statusElement.className = "status-fail"; 
         }
         
         resultBox.style.display = "block";
